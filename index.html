@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parts 4 U – Setup-Finder, Teile-Katalog, Tuning-Hilfe</title>
+<style>
+:root{--bg:#eef1f4;--surf:#fff;--ink:#14181d;--mut:#5b6672;--line:#d3d9df;--acc:#0b7a75;--accI:#fff;--warn:#b45309;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--surf:#1a1f25;--ink:#e8ecef;--mut:#9aa6b2;--line:#2b333b;--acc:#3fc7bf;--accI:#0b1215;--warn:#f0a53a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111418;--surf:#1a1f25;--ink:#e8ecef;--mut:#9aa6b2;--line:#2b333b;--acc:#3fc7bf;--accI:#0b1215;--warn:#f0a53a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--surf);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:6px 12px;border-radius:8px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+nav a[aria-current=page]{background:var(--acc);color:var(--accI)}
+h1{font-size:28px;line-height:1.15;margin:24px 0 6px;letter-spacing:-.02em}
+h2{font-size:17px;margin:18px 0 8px}
+p.lead{color:var(--mut);margin:0 0 14px;max-width:64ch}
+button{font:inherit;font-size:14px;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:7px 12px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--accI)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);min-width:0;width:100%}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.filters label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.note{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:10px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;width:100%;font-weight:400}
+button.card:hover{border-color:var(--acc)}
+.meta{font-size:13px;color:var(--mut)}
+.title{font-weight:650;line-height:1.3}
+.big{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc)}
+.warn{color:var(--warn);font-size:13px}
+.empty{background:var(--surf);border:1px dashed var(--line);border-radius:10px;padding:18px;margin-top:14px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surf);color:var(--ink);padding:18px;width:min(580px,calc(100% - 24px));max-height:88vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .x{float:right}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.out div{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px}
+.out b{display:block;font-size:19px}
+ul{padding-left:20px;margin:6px 0}
+footer{margin:28px 0 24px;font-size:13px;color:var(--mut)}
+.more{display:block;margin:16px auto}
+[hidden]{display:none!important}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
+.bar .sp{flex:1}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex;gap:4px}
+a.btn{display:inline-block;text-decoration:none;font-size:14px;font-weight:600;border-radius:8px;background:var(--acc);color:var(--accI);padding:7px 12px}
+.rb{display:flex;justify-content:space-between;gap:10px;text-align:left;width:100%;font-weight:400;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border-radius:99px;padding:5px 12px}
+.dual{position:relative;height:30px;margin:6px 0 2px}
+.dual::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;border-radius:3px;background:var(--line)}
+.dual .fill{position:absolute;top:12px;height:6px;border-radius:3px;background:var(--acc)}
+.dual input{position:absolute;left:0;top:0;width:100%;height:30px;margin:0;padding:0;border:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input::-webkit-slider-runnable-track{height:6px;background:transparent}
+.dual input::-moz-range-track{height:6px;background:transparent}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50%;background:var(--acc);border:3px solid var(--surf);box-shadow:0 0 0 1px var(--line);margin-top:-9px;cursor:grab}
+.dual input::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--surf);cursor:grab}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:0 10px}
+summary{cursor:pointer;padding:8px 0}
+tr[data-g]:hover td{background:var(--bg)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="logo">Parts 4 U</span>
+<nav aria-label="Hauptnavigation"><a href="#setups">Setup-Finder</a><a href="#teile">Teile-Katalog</a><a href="#tuning">Tuning-Hilfe</a></nav>
+</div></header>
+<main class="wrap">
+<div class="bar" id="status" role="status"></div>
+<section id="v-setups" hidden></section>
+<section id="v-teile" hidden></section>
+<section id="v-tuning" hidden></section>
+</main>
+<footer class="wrap">Kosten sind grobe Schätzspannen aus pauschalen Annahmen (Zylinder-Klasse, Auspuff-Klasse, Vergaser-Größe), keine Shop-Preise. Nur importierte Scooter-Attack-Artikel zeigen ihren Preis laut Import. PS- und km/h-Werte sind Modellschätzungen ohne Prüfstandsgarantie. Die Zylinderliste ist eine Modellübersicht ohne Artikelnummern: Vor dem Kauf immer Motorcode, Kühlung, Kolbenbolzen, Hub und Stehbolzenabstand prüfen. Im öffentlichen Straßenverkehr nur zugelassene Teile verwenden.</footer>
+<dialog id="dlg"></dialog>
+<input type="file" id="file" accept="application/json,.json" hidden>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rd=(n,d=1)=>{const f=10**d;return Math.round(n*f)/f};
+const nf=n=>n.toLocaleString("de-DE",{maximumFractionDigits:2});
+const fe=r=>r[0]===r[1]?nf(r[0])+" €":nf(r[0])+"–"+nf(r[1])+" €";
+const add=a=>a.reduce((s,x)=>[s[0]+x[0],s[1]+x[1]],[0,0]);
+const mid=r=>(r[0]+r[1])/2;
+
+/* ---------- Motorblöcke und Zylinderliste (aus roller_zylinder_komplettliste.txt) ---------- */
+/* Format: Marke>Serie:Klasse|Serie:Klasse;Marke>…   Klasse s=Original/Alltag, p=Sport, r=Racing (Einstufung nach Seriennamen, geschätzt) */
+const MH="Malossi>Original 50:s|Sport 50:p|Sport 70:p|MHR Replica 50:p|MHR Replica 70:p|MHR Racing 50:r|MHR Racing 70:r|MHR Team 50:r|MHR Team 70:r|MHR Big Bore/Testa Rossa:r;Stage6>Streetrace 50:p|Streetrace 70:p|Sport Pro MK2 70:p|Racing MK2 70:r|R/T 70:r|R/T FL 70:r;Polini>Original 50:s|Sport 50:p|Sport 70:p|Corsa 70:r|Evolution 70:r|Big Evolution:r;Airsal>Sport 50:p|Sport 70:p|T6 70:r|Xtreme/Racing:r;Top Performances>Original 50:s|Trophy 70:p|Black Trophy 70:p|Due Plus 70:p|TPR 70:r|TPR Factory:r;Athena>Original-Ersatz 50:s|Sport 70:p|Racing 70:r|Racing Modular:r;Metrakit>Handmade 70:r|Pro Race 70:r|Pro Race 3:r;Bidalot>Racing:r|Racing Factory:r|RF-WR:r;Italkit>Racing 70:r|Big Bore/Sonderkit:r;Doppler>S1R:r|ER1:r;DR>Standard 70:s|Evolution 70:p;Naraku>Standard 50:s|Sport 70:p;MotoForce>Original-Ersatz 50:s|Aluminium 50:p|Black Series 50:p;Voca Racing>Racing:r;2Fast>Kit 70:r|Kit 80:r|Großkit:r";
+const MV="Malossi>Original 50:s|Sport 50:p|Sport 70:p|MHR Replica 70:p;Stage6>Streetrace 50:p|Streetrace 70:p|Sport Pro MK2 50:p|Sport Pro MK2 70:p|Racing-Sonderkit:r;Polini>Original 50:s|Sport 50:p|Sport 70:p|Corsa 70:r;Airsal>Sport 50:p|Sport 70:p|T6 70:r;Top Performances>Original 50:s|Trophy 70:p|Black Trophy 70:p|Due Plus 70:p;Athena>Sport 70:p|Racing 70:r;Doppler>S1R:r;DR>Standard 70:s|Evolution 70:p;Naraku>Standard 50:s|Sport 70:p;MotoForce>Original-Ersatz 50:s|Aluminium 50:p|Black Series 50:p;MXS Racing>Vertikal 70:r";
+const PI="Malossi>Original 50:s|Sport 50:p|Sport 70:p|MHR Replica 70:p|MHR Racing 70:r|MHR Team 70:r|Big Bore:r;Stage6>Streetrace 50:p|Streetrace 70:p|Sport Pro MK2 70:p|Racing MK2 70:r;Polini>Original 50:s|Sport 50:p|Sport 70:p|Corsa 70:r|Evolution:r|Big Evolution:r;Airsal>Sport 50:p|Sport 70:p|T6 70:r|Xtreme/Racing:r;Top Performances>Original 50:s|Trophy 70:p|Black Trophy 70:p|Due Plus 70:p|TPR 70:r;Athena>Original-Ersatz 50:s|Sport 70:p|Racing 70:r;Metrakit>Handmade 70:r|Pro Race 70:r;Bidalot>Racing:r|Factory:r;Italkit>Racing/Sonderkit:r;Doppler>S1R:r;DR>Standard 70:s|Evolution 70:p;Naraku>Standard 50:s|Sport 70:p;MotoForce>Original-Ersatz 50:s|Black Series 50:p|Ersatzkit:s";
+const PE="Malossi>Original 50:s|Sport 50:p|Sport 70:p|MHR Replica 70:p;Stage6>Streetrace 50:p|Streetrace 70:p|Sport Pro MK2 70:p|Racing-Sonderkit:r;Polini>Original 50:s|Sport 50:p|Sport 70:p|Corsa 70:r;Airsal>Sport 50:p|Sport 70:p|T6 70:r;Top Performances>Original 50:s|Trophy 70:p|Black Trophy 70:p|Due Plus 70:p;Athena>Sport 70:p|Racing 70:r;DR>Standard 70:s|Evolution 70:p;Doppler>S1R:r;Naraku>Standard 50:s|Sport 70:p;MotoForce>Original-Ersatz 50:s|Black Series 50:p";
+const BL=[
+{id:"mh-ac",n:"Minarelli horizontal AC",d:MH,note:"Kolbenbolzen (10 oder 12 mm), Hub, Stehbolzenabstand und Auslassposition prüfen."},
+{id:"mh-lc",n:"Minarelli horizontal LC",d:MH.replace("R/T 70:r|R/T FL 70:r","R/T 70 MK1:r|R/T 95:r|R/T FL 70:r").replace(";Voca Racing>Racing:r",""),note:"Kolbenbolzen, Hub, Kühlwasseranschlüsse und Auslassposition prüfen."},
+{id:"mv-ac",n:"Minarelli vertikal AC",d:MV,note:"Kolbenbolzenvarianten unterscheiden sich. Immer die Artikelnummer gegen die Fitmentliste prüfen."},
+{id:"mv-lc",n:"Minarelli vertikal LC",d:"",note:"Die LC-Auswahl für Minarelli vertikal ist sehr klein und modellabhängig. Ohne konkreten Motorcode gibt es keine belastbare Liste, deshalb sind hier keine Zylinder hinterlegt."},
+{id:"pi-ac",n:"Piaggio Hi-Per2 AC",d:PI,note:"Motorversion prüfen (z. B. 2-Loch oder 5-Eck). Große Kits nur bei passendem Gehäuse."},
+{id:"pi-lc",n:"Piaggio Hi-Per2 LC",d:PI.replace("Racing MK2 70:r","Racing MK2 70:r|R/T Big Bore 95:r").replace("Evolution:r","Evolution 70:r").replace("Black Series 50:p|Ersatzkit:s","Black Series 50:p|Aluminium 50:p")+";2Fast>Kit 70:r|Kit 80:r|Großkit:r",note:"Motorversion prüfen. Big-Bore-Kits (z. B. 95 ccm) nur bei passendem Motorgehäuse."},
+{id:"pe-ac",n:"Peugeot AC",d:PE,note:"Peugeot stehend und liegend sind nicht austauschbar. Die Motorfamilie getrennt prüfen."},
+{id:"pe-lc",n:"Peugeot LC",d:PE,note:"Speedfight 2 LC, Speedfight 3/4 und Jetforce nicht gleichsetzen. Motorfamilie genau prüfen."}
+];
+const TL={street:"Original/Alltag",sport:"Sport",sportp:"Sport+",race:"Racing",racep:"Racing+ (Top-Klasse)"};
+const CATS=["Zylinder","Auspuff","Vergaser","Ansaugung","Variomatik","Kupplung","Kurbelwelle","Lager","Zündung","Antrieb","Bremsen","Sonstiges"];
+const tierOf=n=>{const t=n.toLowerCase();return/(r\/t|racing|race\b|competition|\bgp\b|team\b|pro race|resonan|factory)/.test(t)?"race":/(original|street|standard|serie\b|ersatz|oem)/.test(t)?"street":"sport"};
+const PR=/(r\/t|team|testa rossa|factory|pro race|handmade|rf-wr|s1r|er1|mhr racing|tpr|racing modular|big bore|big evo|großkit|kit 80|xtreme)/i,SP=/(sport pro|streetrace|trophy|due plus|black trophy)/i;
+const tierFor=(n,t)=>/replica|corsa/i.test(n)&&t!=="street"?"sportp":t==="race"&&PR.test(n)?"racep":t==="sport"&&SP.test(n)?"sportp":t;
+const modelItems=[];
+BL.forEach(b=>b.d&&b.d.split(";").forEach(sec=>{const[br,l]=sec.split(">");l.split("|").forEach(e=>{const[n,t]=e.split(":"),m=n.match(/\b(50|70|80|95|100)\b/);modelItems.push({id:b.id+"|"+br+" "+n,blocks:[b.id],brand:br,name:br+" "+n,cat:"Zylinder",cc:m?+m[1]:null,tier:tierFor(br+" "+n,{s:"street",p:"sport",r:"race"}[t]),real:false})})}));
+const ALL=BL.map(b=>b.id),MHB="mh-ac+mh-lc",PIB="pi-ac+pi-lc",MVB="mv-ac+mv-lc",FAMS=MHB+"+"+MVB+"+"+PIB;
+/* Auspuffanlagen aus auspuffanlagen_scooter_attack_voca.txt. Klasse: s=Alltag, p=Sport, P=Sport+, r=Racing (von mir geschätzt). Ziffer 1 = für 90–130 ccm. @ = laut Liste belegte Motoren, ohne @ ist die Passform nicht belegt. */
+const XD="Stage6>Pro Replica:P|Pro Replica MK2:P@*|Streetrace:p|R1200:r@"+MHB+"+"+PIB+"|R1400 MK2:r@"+PIB+"|R/T 70 MK2:r@"+PIB+"|R/T 95:r1@"+MHB+"+"+PIB+"|R/T 90–100:r1@"+MHB+"|R/T FL 70:r|R/T FL 100:r1|R/T FL 100 Drag Race:r1;Yasuni>Z:p|R:P@pe-ac|R2:r|R3:r|Carrera 10:r|Carrera 16 (C16):r@"+FAMS+"|Carrera 20 (C20):r|Carrera 21 (C21):r|Carrera 30 (C30):r|Eco:s;Malossi>Wild Lion:p|MHR Replica:P|MHR:r|MHR Team:r|RX:r;Polini>Original/Ersatz:s|Sport/Road:p|For Race:r|For Race 2:r|For Race 3:r|Evolution:P|Evolution 3:r@mh-lc|PRE4 70:r@"+FAMS+"|PRE4 100:r1@"+FAMS+";Tecnigas>Silent Pro:s|Next:p|Next-R:r|Trek:p|Q-Tre:p|RS:r|RS-II:r|RS70:r|GP:r;LeoVince>Touring:s|TT:p|ZX:P|ZX-R:r|Handmade:r;Giannelli>Go:s|Extra:p|Extra V2:p|Reverse:P|Rekord:r|Shot:r|Shot V4:r;Doppler>S3R:P|S3R Evo:r|ER1:r;Voca Racing>Sabotage V2:P|Combat:r;Athena>Racing:r;Barikit>Racing:r;Bidalot>Racing:r|Factory:r|RF:r;Metrakit>Handmade:r|Pro Race:r;MotoForce>Ersatz:s|Sport:p;MVT>Racing:r;MXS Racing>GP90:r@"+MHB+"|Racing Minarelli stehend:r@"+MVB+";Naraku>Ersatz:s|Sport:p;Ottopuntouno>8.1 R-18 100cc:r1;SCR Corse>Racing:r;Sito>Ersatz:s|Plus:p;TurboKit>Racing:r;2Fast>70cc:r@"+MHB+"|100cc Aerox:r1@mh-lc;Proma>Sport:p|Racing:r";
+XD.split(";").forEach(sec=>{const[br,l]=sec.split(">");l.split("|").forEach(e=>{const[n,sp]=e.split(":"),m=sp.match(/^([sprP])(1?)(?:@(.*))?$/);modelItems.push({id:"xa|"+br+" "+n,brand:br,name:br+" "+n,cat:"Auspuff",tier:{s:"street",p:"sport",P:"sportp",r:"race"}[m[1]],ccR:m[2]?[90,130]:[40,85],blocks:m[3]?(m[3]==="*"?ALL:m[3].split("+")):ALL,fit:!!m[3],real:false,cc:null,d:null})})});
+const PEB="pe-ac+pe-lc";
+/* Vergaser aus scooter_attack_vergaser_uebersicht.txt. Zahl = Durchmesser in mm. @ = laut Liste belegte Motoren, ohne @ ist die Passform nicht belegt. Weggelassen: China-2T, AM6/Derbi (Schaltmoped), Typen ohne Durchmesser. */
+const CD=`MotoForce>PHBG 19 (Hebel-/Kabelchoke):19|SHA 15 (Kabelchoke):15|PHBN BT 12 (Kabelchoke):12|PHBG 19,5 (Klemmflansch):19.5|PHBG 17,5 (Klemmflansch):17.5|17,5 E-Choke Piaggio:17.5@${PIB}|12 E-Choke Peugeot stehend:12@${PEB}|PHVA 17,5 (Minarelli/Peugeot):17.5@${MHB}+${MVB}+${PEB}|PHBN 17,5 (Kabelchoke):17.5|PHVA 17,5 Black Edition Piaggio:17.5@${PIB};Stage6>PHBG 19:19|PHBG 21:21|PHVA 17,5 E-Choke:17.5|PHBN 17,5 (Kabelchoke):17.5;Stage6 R/T>PWK 28 Kit Piaggio 50–180 ccm:28@${PIB};MotoForce Racing>PHBN 17,5 BT:17.5|PWK 19:19|PWK 21:21|PWK 24:24|PWK 26:26|PWK 28:28|PWK 30:30|PWK 32:32|PWK 34:34|PWK 21 Kit Peugeot stehend:21@${PEB}|PWK 21 Kit Minarelli liegend:21@${MHB}|PWK 28 Kit Minarelli liegend:28@${MHB}|PHBG 19 Black Edition:19|PHBG 21 Black Edition:21|PHBG 21 Red Edition:21;Dell'Orto>PHBH 28 BD:28|PHBG 21 AD:21|PHBG BS 19:19|PHBG 19 DS Racing Black:19|PHVA 17,5 OD Piaggio/Gilera Euro 4:17.5@${PIB}|PHVB 19 DD:19|PHBN 16 NS:16;Malossi>MHR 28 VHST BS Kit:28;Mikuni>TMX 30:30`;
+CD.split(";").forEach(sec=>{const[br,l]=sec.split(">");l.split("|").forEach(e=>{const[n,sp]=e.split(":"),m=sp.match(/^([\d.]+)(?:@(.*))?$/);modelItems.push({id:"va|"+br+" "+n,brand:br,name:br+" "+n,cat:"Vergaser",d:+m[1],blocks:m[2]?m[2].split("+"):ALL,fit:!!m[2],real:false,cc:null})})});
+let items=modelItems.slice(),realCount=0,over={};
+try{over=JSON.parse(localStorage.getItem("p4u-cc")||"{}")}catch(e){}
+const ccOf=c=>c.cc||over[c.id]||null;
+const bn=id=>BL.find(b=>b.id===id).n;
+const FAM=[["mh",/horizontal|liegend|aerox|nitro/i],["mv",/vertikal|vertical|stehend|booster/i],["pi",/piaggio|hi-?per|\bzip\b|typhoon/i],["pe",/peugeot|speedfight|ludix|kisbee|vivacity|jetforce/i]];
+function blocksOf(p){
+  if(Array.isArray(p.blocks)&&p.blocks.length)return p.blocks.filter(x=>BL.some(b=>b.id===x));
+  const t=(p.platforms||[]).join(" ")+" "+p.name,f=FAM.filter(x=>x[1].test(t)).map(x=>x[0]),co=p.cooling?[String(p.cooling).toLowerCase()]:["ac","lc"];
+  return f.flatMap(x=>co.map(c=>x+"-"+c)).filter(x=>BL.some(b=>b.id===x))
+}
+function realItems(list){return list.filter(p=>p&&p.sku&&p.name).map(p=>({id:"sa|"+p.sku,sku:String(p.sku),blocks:blocksOf(p),brand:p.brand||"",name:String(p.name),cat:CATS.includes(p.category)?p.category:"Sonstiges",cc:+p.displacementCc||null,d:+p.carbDiameterMm||null,tier:tierFor(String(p.name),tierOf(String(p.name))),price:p.priceEur==null?null:+p.priceEur,url:p.url||"",real:true}))}
+
+/* ---------- Modell ---------- */
+/* Kalibrierung grob: Sport 70 etwa 8–10 PS, MHR Replica 70 6,6 kW (≈ 9 PS, Malossi), MHR Racing 70 bis ca. 20–21 PS (Händlerangabe). Alles dazwischen ist interpoliert. */
+const CFG={sc:32,se:.48,spread:.08,ideal:[[50,17.5],[70,19],[85,21],[100,22],[130,26],[175,28]]};
+const HPR={street:[.05,.09],sport:[.105,.14],sportp:[.115,.16],race:[.17,.23],racep:[.22,.30]};
+const RKc={street:0,sport:1,sportp:1.5,race:2,racep:2.3},RKe={street:0,sport:1,sportp:1.5,race:2};
+const b3=t=>t==="street"?"street":t==="sport"||t==="sportp"?"sport":"race";
+const EXN={street:"Alltag/Serie-Auspuffe",sport:"Sport-Auspuffe",sportp:"Sport+-Auspuffe",race:"Racing-Auspuffe"};
+const CY={street:[40,90],sport:[90,190],sportp:[150,260],race:[200,360],racep:[300,520]},EX={street:[50,120],sport:[100,220],sportp:[130,260],race:[220,450]};
+const CR=[120,300],IG=[90,220],CASE=[60,180],VC=[100,300];
+const CARBS=[12,13,14,15,16,17.5,19,21,24,26,28,30,32,34];
+const cylCost=(t,cc)=>CY[t].map(x=>Math.round(x*(cc>=80?1.25:1)));
+const carbCost=d=>[Math.round(3.5*d/5)*5,Math.round(8*d/5)*5];
+function ideal(cc){const t=CFG.ideal;if(cc<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++)if(cc<=t[i][0])return t[i-1][1]+(cc-t[i-1][0])/(t[i][0]-t[i-1][0])*(t[i][1]-t[i-1][1]);return t[t.length-1][1]}
+function level(cc,t,hp){if(cc<=55)return t==="street"?"Alltag":t==="sport"?"50cc Sport":hp>=10?"Racing":"Midrace";if(cc<=80)return hp<12?"70cc Sport":hp<16?"Midrace":"High-End";return hp<20?"Midrace":hp<28?"High-End":"Racing"}
+const vario=cc=>cc<=55?"4,5–6 g pro Rolle":cc<=80?"5,5–7 g pro Rolle":"7–10 g pro Rolle";
+function model(cc,tc,te,d){
+  const id=ideal(cc),r=d/id,df=RKe[te]-RKc[tc],bn=[],nt=[],needs=[];
+  let qe=.25,pe=0,qc=.25,pc=0;
+  if(df<-1.2){qe=-.4;pe=45;bn.push("Auspuff ist zwei Klassen zu mild und drosselt die Leistung stark.")}
+  else if(df<-.5){qe=-.15;pe=22;bn.push("Auspuff ist eine Klasse zu mild und drosselt die Spitzenleistung.")}
+  else if(df>.6){qe=.05;pe=12;bn.push("Auspuff ist schärfer als der Zylinder: schmales Nutzband, kleiner Gewinn.");nt.push("Übersetzung und Vario auf hohe Drehzahl auslegen.")}
+  if(r<.8){qc=-.35;pc=35;bn.push(`Vergaser (Ø ${nf(d)} mm) ist deutlich zu klein, ideal etwa ${rd(id,0)} mm.`)}
+  else if(r<.92){qc=-.12;pc=15;bn.push(`Vergaser (Ø ${nf(d)} mm) ist knapp, ideal etwa ${rd(id,0)} mm.`)}
+  else if(r<=1.15){}
+  else if(r<=1.3){qc=.1;pc=8;nt.push("Größerer Vergaser: Nadel und Leerlaufsystem sorgfältig abstimmen.")}
+  else{qc=-.15;pc=r<=1.45?18:30;bn.push(`Vergaser (Ø ${nf(d)} mm) ist überdimensioniert: unten raus fehlt Gasannahme.`)}
+  const q=Math.max(.03,Math.min(.97,.35+qe+qc)),[lo,hi]=HPR[tc],sz=cc<=55?.85:cc>=90?.9:1;
+  const m=cc*(lo+q*(hi-lo))*sz,mn=m*(1-CFG.spread),mx=m*(1+CFG.spread);
+  if(m/cc>.17||m>14)needs.push("Verstärkte Kurbelwelle");
+  if(RKc[tc]>=2&&m>8)needs.push("Stärkere Zündung (z. B. Innenrotor)");
+  const j=Math.round(4.2*d),k=h=>CFG.sc*h**CFG.se;
+  return{hp:{min:rd(mn),max:rd(mx),mean:rd(m)},kmh:{min:Math.round(k(mn)*.95),max:Math.round(k(mx)*1.05)},syn:Math.max(0,100-pe-pc),bn,nt,needs,jet:[j-5,j+5],ideal:id}
+}
+
+/* ---------- Setup-Berechnung (zylinderweise, ohne alle Setups vorzuhalten) ---------- */
+const RX=(p,b)=>{const t=p.real?b3(p.tier):p.tier;return{id:p.id,brand:p.brand,name:p.name,tier:t,ccR:p.ccR||[0,999],fit:p.real||p.fit,model:!p.real,real:p.real,cost:p.price!=null?[p.price,p.price]:EX[t],url:p.url||""}};
+const RC=p=>({d:p.d,brand:p.brand,name:p.real?p.name+" (Ø "+nf(p.d)+" mm)":p.name,cost:p.price!=null?[p.price,p.price]:carbCost(p.d),fit:p.real||p.fit,real:p.real,model:!p.real,id:p.id,url:p.url||""});
+let BD={},entries=[],cnt=new Map(),total=0,hpLo=0,hpHi=40,kLo=30,kHi=160;
+const TE=["street","sport","sportp","race"];
+function ctx(){BD={};BL.forEach(b=>{BD[b.id]={
+  ex:items.filter(p=>p.cat==="Auspuff"&&p.blocks.includes(b.id)).map(p=>RX(p,b.id)),
+  ca:items.filter(p=>p.cat==="Vergaser"&&p.d&&(p.real?(!p.blocks.length||p.blocks.includes(b.id)):p.blocks.includes(b.id))).map(RC),
+  cr:items.filter(p=>p.real&&p.cat==="Kurbelwelle"&&p.price!=null&&p.blocks.includes(b.id)).sort((a,c)=>a.price-c.price)[0]}})}
+const sizes=(cc,b)=>{const id=ideal(cc);return[...new Set(BD[b].ca.map(x=>x.d).filter(d=>d/id>=.8&&d/id<=1.45))].sort((a,c)=>a-c)};
+const exOpts=(te,b,cc)=>BD[b].ex.filter(x=>x.tier===te&&cc>=x.ccR[0]&&cc<=x.ccR[1]).sort((a,c)=>a.cost[0]-c.cost[0]||a.name.localeCompare(c.name,"de"));
+const caOpts=(d,b)=>BD[b].ca.filter(x=>x.d===d).sort((a,c)=>a.cost[0]-c.cost[0]||a.name.localeCompare(c.name,"de"));
+const lohi=a=>[Math.min(...a.map(x=>x.cost[0])),Math.max(...a.map(x=>x.cost[1]))];
+const cylc=(c,cc)=>c.real&&c.price!=null?[c.price,c.price]:cylCost(c.tier,cc);
+const REF=[[/Malossi MHR Replica 70/,"Malossi nennt für den MHR Replica 70 (Ø 47) 6,6 kW bei 8.500 U/min, das sind etwa 9 PS."],[/Malossi MHR (Racing|Team) 70/,"Laut Händlerbeschreibung bis ca. 20–21 PS, benötigt Racing-Kurbelwelle für 12-mm-Kolbenbolzen."],[/Malossi Sport 70/,"Laut Händlerangabe etwa 8–10 PS."]];
+const refOf=c=>(REF.find(r=>r[0].test(c.name))||[0,""])[1];
+function extrasOf(c,cc,b,m){
+  const big=cc>=80||/Big Bore|Großkit|Big Evo/.test(c.name),cr=BD[b].cr,x=[];
+  if(big)x.push(["Gehäusebearbeitung (Werkstatt)",CASE]);
+  if(m.needs.some(n=>n.includes("Kurbel")))x.push(cr?["Verstärkte Kurbelwelle: "+cr.name,[cr.price,cr.price],cr]:["Verstärkte Kurbelwelle",CR]);
+  if(m.needs.some(n=>n.includes("Zünd")))x.push(["Stärkere Zündung",IG]);
+  return{x,big}
+}
+function summ(c,cc,b){
+  const sz=sizes(cc,b),cl=cylc(c,cc),L=[],xb={},cb={};
+  BD[b].ca.forEach(k=>{if(sz.includes(k.d)&&k.brand)(cb[k.brand]=cb[k.brand]||new Set()).add(k.d)});
+  TE.forEach(te=>{const eo=exOpts(te,b,cc);if(!eo.length)return;const el=lohi(eo);
+    eo.forEach(x=>{if(x.brand){(xb[x.brand]=xb[x.brand]||new Set()).add(te)}});
+    sz.forEach(d=>{const m=model(cc,c.tier,te,d);if(m.syn<40)return;
+      const co=caOpts(d,b),k=lohi(co),xl=add([[0,0]].concat(extrasOf(c,cc,b,m).x.map(e=>e[1])));
+      L.push({te,d,m,lo:cl[0]+el[0]+k[0]+xl[0],hi:cl[1]+el[1]+k[1]+xl[1],n:eo.length*co.length,lvl:level(cc,b3(c.tier),m.hp.mean)})})});
+  if(!L.length)return null;
+  const mn=f=>Math.min(...L.map(f)),mx=f=>Math.max(...L.map(f));
+  return{L,xb,cb,ps:[mn(x=>x.m.hp.min),mx(x=>x.m.hp.max)],kmh:[mn(x=>x.m.kmh.min),mx(x=>x.m.kmh.max)],lo:mn(x=>x.lo),hi:mx(x=>x.hi),n:L.reduce((a,x)=>a+x.n,0),syn:mx(x=>x.m.syn),lvls:new Set(L.map(x=>x.lvl))}
+}
+function mk(c,cc,b,ex,ca){
+  const m=model(cc,c.tier,ex.tier,ca.d),e=extrasOf(c,cc,b,m),warn=[];
+  if(!ex.fit)warn.push("Passform: Die Auspuffliste nennt für diesen Motorblock keinen konkreten Artikel. Motorversion, Anschluss und Fitmentliste vor dem Kauf prüfen.");
+  if(!ca.fit)warn.push("Vergaser-Passform: Die Liste nennt für diesen Motorblock keinen konkreten Artikel. Anschlussart, Anschlussdurchmesser, Choke, Öl- und Unterdruckanschluss prüfen.");
+  const rows=[["Zylinder: "+c.name+" ("+cc+" ccm)",cylc(c,cc),c],["Auspuff: "+ex.name,ex.cost,ex],["Vergaser: "+ca.name,ca.cost,ca]];
+  const core=add(rows.map(r=>r[1])),need=add([core,...e.x.map(x=>x[1])]),rec=m.hp.mean>8;
+  return{c,cc,block:b,d:ca.d,m,hp:m.hp,kmh:m.kmh,syn:m.syn,rows,extra:e.x,core,need,rec,warn,ex,full:rec?add([need,VC]):need,big:e.big,lvl:level(cc,b3(c.tier),m.hp.mean),real:!!(c.real||ex.real||ca.real),name:c.name+" · "+ex.name+" · "+ca.name}
+}
+function build(){
+  ctx();entries=[];cnt=new Map();total=0;const inc=(k,n)=>cnt.set(k,(cnt.get(k)||0)+n);
+  items.forEach(c=>{
+    if(c.cat!=="Zylinder")return;const cc=ccOf(c);if(!cc)return;
+    c.blocks.forEach(b=>{
+      const s=summ(c,cc,b);if(!s)return;entries.push({c,cc,b,s});inc(c.id,s.n);total+=s.n;
+      const sumCa={street:0,sport:0,sportp:0,race:0};
+      s.L.forEach(x=>{sumCa[x.te]+=caOpts(x.d,b).length;const ne=exOpts(x.te,b,cc).length;BD[b].ca.forEach(k=>{if(k.d===x.d)inc(k.id,ne)})});
+      BD[b].ex.forEach(x=>{if(cc>=x.ccR[0]&&cc<=x.ccR[1]&&sumCa[x.tier])inc(x.id,sumCa[x.tier])})
+    })
+  });
+  if(entries.length){
+    hpLo=Math.floor(Math.min(...entries.map(e=>e.s.ps[0])));hpHi=Math.ceil(Math.max(...entries.map(e=>e.s.ps[1])));
+    kLo=Math.min(...entries.map(e=>e.s.kmh[0]));kHi=Math.max(...entries.map(e=>e.s.kmh[1]))
+  }
+  S.r={ps:[hpLo,hpHi],kmh:[kLo,kHi]}
+}
+function mods(s){
+  const n=[],r=[],t3=b3(s.c.tier);
+  if(s.big)n.push("Motorgehäuse bearbeiten: Zylinderaufnahme aufbohren, Überströmer anpassen. Vorher Gehäusebearbeitung und Passung gegen die Fitmentliste prüfen.");
+  else if(t3==="race")r.push("Überströmkanäle im Kurbelgehäuse an den Zylinder angleichen (empfohlen bei Racing-Kits).");
+  s.m.needs.forEach(x=>n.push(x));
+  if(t3==="race"&&s.d>=24)r.push("Einlass bzw. Membran an den großen Vergaser anpassen.");
+  if(bn(s.block).endsWith("LC"))r.push("Kühlkreislauf nach dem Umbau entlüften. Bei Racing-Leistung die Kühlung prüfen.");
+  else if(s.hp.mean>9)r.push("Luftgekühlt: Gemisch nicht zu mager fahren, Zylindertemperatur beobachten.");
+  if(s.hp.mean>8)r.push("Kupplung und Variomatik an die höhere Leistung anpassen.");
+  if(s.block.startsWith("pi"))r.push("Motorversion prüfen (z. B. 2-Loch oder 5-Eck).");
+  if(s.block.startsWith("pe"))r.push("Motorfamilie stehend oder liegend prüfen, sie sind nicht austauschbar.");
+  return{n,r}
+}
+
+/* ---------- Dialoge, Speicher ---------- */
+const dlgEl=$("#dlg");
+dlgEl.addEventListener("click",e=>{if(e.target===dlgEl)dlgEl.close()});
+function dlg(h){dlgEl.innerHTML='<button class="x" aria-label="Schließen">✕</button>'+h;$(".x",dlgEl).onclick=()=>dlgEl.close();if(!dlgEl.open)dlgEl.showModal();dlgEl.scrollTop=0;return dlgEl}
+const li=a=>a.map(x=>"<li>"+esc(x)+"</li>").join("");
+const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
+const lnk=(t,o)=>o&&safe(o.url)?`<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:esc(t);
+function db(){return new Promise((res,rej)=>{const r=indexedDB.open("p4u",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+const kvGet=k=>db().then(d=>new Promise(res=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})).catch(()=>null);
+const kvSet=(k,v)=>db().then(d=>new Promise(res=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=res;t.onerror=res})).catch(()=>{});
+const io=typeof IntersectionObserver==="function"?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);en.target.click()}}),{rootMargin:"300px"}):null;
+document.addEventListener("click",e=>{const m=e.target.closest("[data-more]");if(!m)return;if(m.dataset.more==="s"){S.lim+=48;drawS()}else{Z.lim+=48;drawZ()}});
+const moreBtn=(k,rest)=>`<div style="grid-column:1/-1"><button class="more" data-more="${k}">Weitere 48 anzeigen (${nf(rest)} übrig)</button></div>`;
+const bl=c=>(c.cat==="Auspuff"||c.cat==="Vergaser")&&!c.real&&!c.fit?"Passform prüfen (Liste nennt keinen Motor)":c.blocks.length>2?c.blocks.length+" Blöcke":c.blocks.map(bn).join(" · ")||"Block nicht erkannt";
+const pr=(a,b)=>nf(a)+"–"+nf(b);
+function status(){
+  const nb=items.filter(p=>p.real&&!p.blocks.length&&(p.cat==="Zylinder"||p.cat==="Auspuff")).length;
+  $("#status").innerHTML=`<span><b>${modelItems.filter(p=>p.cat==="Zylinder").length}</b> Modell-Zylinder · <b>${modelItems.filter(p=>p.cat==="Auspuff").length}</b> Modell-Auspuffe · <b>${modelItems.filter(p=>p.cat==="Vergaser").length}</b> Modell-Vergaser · ${realCount?`<b>${nf(realCount)}</b> Scooter-Attack-Artikel`+(nb?` (${nf(nb)} ohne erkannten Block)`:""):"Scooter-Attack-Katalog noch nicht importiert"} · <b>${nf(total)}</b> Setups</span><span class="sp"></span><button class="pri" id="imp">catalog.json importieren</button>${realCount?'<button id="clr">Import löschen</button>':""}`;
+  $("#imp").onclick=()=>$("#file").click();const c=$("#clr");if(c)c.onclick=()=>{kvSet("catalog",null);applyReal([])}
+}
+function setupDlg(s,back){
+  const md=mods(s),rows=s.rows.map(r=>`<tr><td>${lnk(r[0],r[2])}</td><td>${fe(r[1])}</td></tr>`).join("")+s.extra.map(e=>`<tr><td>${lnk(e[0],e[2])} <span class="meta">(nötig)</span></td><td>${fe(e[1])}</td></tr>`).join("");
+  const d=dlg(`${back?'<button id="bk">← Zurück zum Zylinder</button>':""}<p class="meta">${esc(bn(s.block))} · ${esc(s.lvl)}${s.real?" · mit Scooter-Attack-Artikeln":""}</p><h2 style="margin-top:4px">${esc(s.name)}</h2>
+<div class="out"><div>Leistung<b>${s.hp.min}–${s.hp.max} PS</b>Mittel ca. ${s.hp.mean}</div><div>Top-Speed<b>${s.kmh.min}–${s.kmh.max} km/h</b>geschätzt</div></div>
+<h2>Kosten</h2><div class="scroll"><table>${rows}<tr><th>Kern (Zylinder, Auspuff, Vergaser)</th><th>${fe(s.core)}</th></tr><tr><th>Mit nötigen Umbauten</th><th>${fe(s.need)}</th></tr>${s.rec?`<tr><th>Inkl. Kupplung/Variomatik</th><th>${fe(s.full)}</th></tr>`:""}</table></div><p class="meta">${s.real?"Teile mit Link sind importierte Scooter-Attack-Artikel (Preis laut Import). Alles andere sind grobe Schätzspannen.":"Alle Kosten sind grobe Schätzspannen, keine Shop-Preise."}</p>
+<h2>Änderungen am Motor und Block</h2>${md.n.length?"<p class='meta' style='margin:0'>Nötig</p><ul>"+li(md.n)+"</ul>":"<p>Laut Modell keine zwingenden Umbauten.</p>"}${md.r.length?"<p class='meta' style='margin:8px 0 0'>Empfohlen</p><ul>"+li(md.r)+"</ul>":""}
+<h2>Synergie ${s.syn} / 100</h2>${s.m.bn.length+s.warn.length?"<ul>"+s.warn.concat(s.m.bn).map(b=>`<li class="warn">${esc(b)}</li>`).join("")+"</ul>":"<p>Keine auffälligen Flaschenhälse im Modell.</p>"}
+<h2>Abstimmung (Startwerte)</h2><ul><li>Hauptdüse: ${s.m.jet[0]}–${s.m.jet[1]}</li><li>Vario: ${vario(s.cc)}</li>${li(s.m.nt)}<li>Düse per Kerzenbild und Probefahrt anpassen, vom fetten Ende anfangen.</li></ul>
+<h2>Vor dem Kauf prüfen</h2><p class="meta">Motorfamilie, Kühlung (AC/LC), Motorversion, Hubraum und Bohrung, Kolbenbolzen 10 oder 12 mm, Hub, Stehbolzenabstand, Auslassposition, Freigang im Gehäuse. Verbindlich ist nur die Artikelnummer mit Hersteller-Fitmentliste. PS und km/h sind Modellschätzungen ohne Prüfstandsgarantie.</p>`);
+  if(back)$("#bk",d).onclick=back
+}
+
+/* ---------- Zylinder-Detail: Unterteilung nach Vergaser und Auspuff-Klasse ---------- */
+let D={d:null,all:false,c:null};
+const inBand=(m)=>{const[lo,hi]=S.r[S.mode],v=S.mode==="ps"?m.hp.mean:(m.kmh.min+m.kmh.max)/2;return v>=lo&&v<=hi};
+function cylDetail(e,keep){
+  const{c,cc,b,s}=e,sz=[...new Set(s.L.map(x=>x.d))].sort((a,x)=>a-x),id=ideal(cc),ref=refOf(c);
+  if(!keep||!sz.includes(D.d))D={d:sz.reduce((a,x)=>Math.abs(x-id)<Math.abs(a-id)?x:a,sz[0]),all:false,c:null};
+  const cos=caOpts(D.d,b);if(!cos.some(x=>x.id===D.c))D.c=cos[0].id;
+  const ca=cos.find(x=>x.id===D.c);
+  const groups=TE.slice().reverse().map(te=>{
+    const all=exOpts(te,b,cc);if(!all.length)return"";
+    const m=model(cc,c.tier,te,D.d);
+    if(m.syn<40)return`<h2>${EXN[te]}</h2><p class="meta">Mit Ø ${nf(D.d)} mm nicht sinnvoll (Synergie ${m.syn}).</p>`;
+    const n=all.length,opts=D.all?all:all.slice(0,40);
+    return`<h2 style="margin-bottom:2px">${EXN[te]}</h2><p class="meta" style="margin:0 0 6px">${m.hp.min}–${m.hp.max} PS · ${m.kmh.min}–${m.kmh.max} km/h · Synergie ${m.syn}${inBand(m)?" · im gewählten Bereich":""} · ${n} Anlage${n>1?"n":""}</p><div style="display:grid;gap:6px">`+opts.map((x,i)=>{const st=mk(c,cc,b,x,ca);return`<button class="rb" data-t="${te}" data-i="${i}"><span>${esc(x.name)}${x.real?' <span class="meta">· Art.-Nr. importiert</span>':""}${x.fit?"":' <span class="warn">· Passform prüfen</span>'}<span class="meta" style="display:block">Synergie ${st.syn} · ${st.hp.min}–${st.hp.max} PS · ${st.kmh.min}–${st.kmh.max} km/h</span></span><b>${fe(st.need)}</b></button>`}).join("")+(n>opts.length?`<button data-all="1">Alle ${n} anzeigen</button>`:"")+"</div>"}).join("");
+  const d=dlg(`<p class="meta">${esc(bn(b))} · ${TL[c.tier]} (geschätzt)${c.real?" · Art.-Nr. "+esc(c.sku):""}</p><h2 style="margin-top:4px">${esc(c.name)}</h2><p class="meta" style="margin:0">${cc} ccm${c.price!=null?" · "+fe([c.price,c.price]):""}</p>${ref?`<div class="note"><b>Herstellerangabe:</b> ${esc(ref)}</div>`:""}
+<div class="out"><div>Leistung aller Setups<b>${s.ps[0]}–${s.ps[1]} PS</b></div><div>Top-Speed<b>${s.kmh[0]}–${s.kmh[1]} km/h</b></div></div>
+<p>Preisrange aller ${nf(s.n)} Setups: <b>${fe([s.lo,s.hi])}</b> <span class="meta">(inkl. nötiger Umbauten)</span></p>
+<h2>Vergaser</h2><p class="meta" style="margin:0 0 4px">Durchmesser (★ = passt zum Hubraum)</p><div class="chips">${sz.map(x=>`<button data-d="${x}" aria-pressed="${x===D.d}">Ø ${nf(x)}${Math.abs(x-id)<1.3?" ★":""}</button>`).join("")}</div><p class="meta" style="margin:8px 0 4px">Modell mit Ø ${nf(D.d)} mm</p><div class="chips">${cos.map(x=>`<button data-c="${esc(x.id)}" aria-pressed="${x.id===D.c}">${esc(x.name)}${x.fit?"":" ⚠"}</button>`).join("")}</div>${ca.fit?"":'<p class="warn" style="margin:6px 0 0">⚠ Passform nicht belegt: Die Liste nennt für diesen Block keinen konkreten Vergaser. Anschluss, Choke, Öl- und Unterdruckanschluss prüfen.</p>'}<p class="meta" style="margin:6px 0 0">Die Auspuffanlagen unten sind mit dem gewählten Vergaser gerechnet. Klassen von Auspuffen sind von mir geschätzt, Unterschiede innerhalb einer Klasse und zwischen Vergasertypen (Rundschieber, Flachschieber) sind nicht abgebildet.</p>${groups}`);
+  d.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{D.d=+x.dataset.d;D.c=null;cylDetail(e,true)});
+  d.querySelectorAll("[data-c]").forEach(x=>x.onclick=()=>{D.c=x.dataset.c;cylDetail(e,true)});
+  d.querySelectorAll("[data-all]").forEach(x=>x.onclick=()=>{D.all=true;cylDetail(e,true)});
+  d.querySelectorAll(".rb").forEach(x=>x.onclick=()=>{const te=x.dataset.t,l=exOpts(te,b,cc),o=(D.all?l:l.slice(0,40))[+x.dataset.i];setupDlg(mk(c,cc,b,o,ca),()=>cylDetail(e,true))})
+}
+function itemDlg(c){
+  const cc=ccOf(c);let es=[];
+  if(c.cat==="Zylinder")es=entries.filter(e=>e.c.id===c.id);
+  else if(c.cat==="Auspuff"){const te=c.real?b3(c.tier):c.tier,cr=c.ccR||[0,999];es=entries.filter(e=>c.blocks.includes(e.b)&&e.cc>=cr[0]&&e.cc<=cr[1]&&e.s.L.some(x=>x.te===te))}
+  else if(c.cat==="Vergaser"&&c.d)es=entries.filter(e=>(!c.blocks.length||c.blocks.includes(e.b))&&e.s.L.some(x=>x.d===c.d));
+  es=es.sort((a,x)=>x.s.ps[1]-a.s.ps[1]);
+  const tr=(a,b)=>`<tr><th scope="row">${a}</th><td>${esc(b)}</td></tr>`;
+  const d=dlg(`<p class="meta">${esc(bl(c))} · ${esc(c.cat)}</p><h2 style="margin-top:4px">${esc(c.name)}</h2><table>`+
+    (c.real?tr("Art.-Nr.",c.sku)+tr("Preis",c.price!=null?fe([c.price,c.price]):"–"):tr("Quelle","Modell aus deiner Liste, ohne Artikelnummer und Preis (Preis nur als Schätzspanne)"))+
+    (c.brand?tr("Hersteller",c.brand):"")+(cc?tr("Hubraum",cc+" ccm"+(c.cc?"":" (von dir ergänzt)")):"")+(c.d?tr("Vergaser","Ø "+nf(c.d)+" mm"):"")+(c.cat==="Zylinder"||c.cat==="Auspuff"?tr("Klasse",TL[c.tier]+" (geschätzt)"):"")+((c.cat==="Auspuff"||c.cat==="Vergaser")&&!c.real?tr("Passform",c.fit?"Laut Liste für: "+c.blocks.map(bn).join(", "):"Liste nennt keinen Motor, Passform prüfen"):"")+"</table>"+
+    (c.cat==="Zylinder"&&!c.cc?`<p class="meta">${cc?"":"Hubraum unbekannt, deshalb keine Setups. "}Hubraum ergänzen:</p><div class="pair"><input id="ccin" type="number" min="40" max="250" placeholder="ccm" value="${cc||""}" aria-label="Hubraum in ccm"><button class="pri" id="ccsv">Speichern</button></div>`:"")+
+    (safe(c.url)?`<p><a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Beim Händler ansehen</a></p>`:"")+
+    (c.cat==="Zylinder"||c.cat==="Auspuff"||c.cat==="Vergaser"?`<h2>${es.length?(c.cat==="Zylinder"?"Setups nach Block":"Passt zu "+nf(es.length)+" Zylindern"):"In keinem Setup"}</h2><div style="display:grid;gap:6px;max-height:300px;overflow:auto">${es.slice(0,60).map((e,i)=>`<button data-i="${i}" class="rb"><span>${esc(c.cat==="Zylinder"?bn(e.b):e.c.name+" · "+bn(e.b))}<span class="meta" style="display:block">${e.s.ps[0]}–${e.s.ps[1]} PS · ${nf(e.s.n)} Setups</span></span><b>${fe([e.s.lo,e.s.hi])}</b></button>`).join("")}</div>`:""));
+  d.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>cylDetail(es[+b.dataset.i]));
+  const sv=$("#ccsv",d);if(sv)sv.onclick=()=>{const v=+$("#ccin",d).value;if(v<40||v>250)return;over[c.id]=v;try{localStorage.setItem("p4u-cc",JSON.stringify(over))}catch(e){}build();status();dlgEl.close();route()}
+}
+
+/* ---------- Setup-Finder (Zylinder nach Leistungsband) ---------- */
+const S={b:"",lv:"",br:"",xb:"",vb:"",src:"",sort:"hp",lim:48,mode:"ps",r:{ps:[0,40],kmh:[30,160]}};
+const LV=["Alltag","50cc Sport","70cc Sport","Midrace","High-End","Racing"];
+const opts=(a,cur,all)=>`<option value="">${all}</option>`+a.map(x=>{const v=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:x;return`<option value="${esc(v)}"${cur===v?" selected":""}>${esc(t)}</option>`}).join("");
+const bind=(q,fn)=>{const e=$(q);e.onchange=fn;e.oninput=fn};
+const lim=()=>S.mode==="ps"?[hpLo,hpHi]:[kLo,kHi];
+function paint(){
+  const[mn,mx]=lim(),[a,b]=S.r[S.mode],p=x=>(x-mn)/(mx-mn||1)*100,k=h=>Math.round(CFG.sc*h**CFG.se),pw=v=>rd((v/CFG.sc)**(1/CFG.se));
+  $("#rfill").style.left=p(a)+"%";$("#rfill").style.width=(p(b)-p(a))+"%";
+  const top=a>(mn+mx)/2;$("#rlo").style.zIndex=top?5:3;$("#rhi").style.zIndex=top?4:6;
+  $("#rlab").textContent=S.mode==="ps"?`${a}–${b} PS ≈ ${k(a)}–${k(b)} km/h`:`${a}–${b} km/h ≈ ${pw(a)}–${pw(b)} PS`
+}
+function syncSlider(){
+  const[mn,mx]=lim();[$("#rlo"),$("#rhi")].forEach(e=>{e.min=mn;e.max=mx;e.step=S.mode==="ps"?.5:1});
+  $("#rlo").value=S.r[S.mode][0];$("#rhi").value=S.r[S.mode][1];paint()
+}
+function viewSetups(){
+  const brands=[...new Set(items.filter(c=>c.cat==="Zylinder"&&c.brand).map(c=>c.brand))].sort((a,b)=>a.localeCompare(b,"de"));
+  const vbrands=[...new Set(items.filter(c=>c.cat==="Vergaser"&&c.brand).map(c=>c.brand))].sort((a,b)=>a.localeCompare(b,"de"));
+  const xbrands=[...new Set(items.filter(c=>c.cat==="Auspuff"&&c.brand).map(c=>c.brand))].sort((a,b)=>a.localeCompare(b,"de"));
+  $("#v-setups").innerHTML=`<h1>Setup-Finder</h1><p class="lead">Wähle Motorblock und Leistungsband. Du siehst alle Zylinder, mit denen dieses Band erreichbar ist, samt Preisrange über alle ihre Setups mit konkreten Auspuffanlagen und Vergasern. Tippe auf einen Zylinder für die genauen Setups.</p>
+<div class="filters"><label>Motorblock<select id="fb">${opts(BL.map(b=>[b.id,b.n]),S.b,"Alle Blöcke")}</select></label><label>Stufe<select id="flv">${opts(LV,S.lv,"Alle Stufen")}</select></label><label>Zylinder-Marke<select id="fbr">${opts(brands,S.br,"Alle Marken")}</select></label><label>Auspuff-Marke<select id="fxb">${opts(xbrands,S.xb,"Alle Marken")}</select></label><label>Vergaser-Marke<select id="fvb">${opts(vbrands,S.vb,"Alle Marken")}</select></label>${realCount?`<label>Teile<select id="fsrc">${opts([["real","Nur Scooter-Attack-Zylinder"],["model","Nur Modell-Zylinder"]],S.src,"Alle")}</select></label>`:""}<label>Sortierung<select id="fs"><option value="hp">Höchste Leistung</option><option value="kmh">Top-Speed</option><option value="pa">Günstigster Einstieg</option><option value="syn">Beste Synergie</option><option value="eff">PS pro 100 €</option></select></label></div>
+<div class="card" style="margin:8px 0"><div class="row"><span class="seg"><button data-mode="ps" aria-pressed="${S.mode==="ps"}">PS</button><button data-mode="kmh" aria-pressed="${S.mode==="kmh"}">km/h</button></span><b id="rlab"></b></div><div class="dual"><div class="fill" id="rfill"></div><input type="range" id="rlo" aria-label="Minimum"><input type="range" id="rhi" aria-label="Maximum"></div></div>
+<div id="bnote"></div><div class="meta" id="sn"></div><div class="grid" id="sg"></div>`;
+  $("#fs").value=S.sort;
+  bind("#fb",e=>{S.b=e.target.value;S.lim=48;drawS()});bind("#flv",e=>{S.lv=e.target.value;S.lim=48;drawS()});bind("#fbr",e=>{S.br=e.target.value;S.lim=48;drawS()});bind("#fxb",e=>{S.xb=e.target.value;S.lim=48;drawS()});bind("#fvb",e=>{S.vb=e.target.value;S.lim=48;drawS()});bind("#fs",e=>{S.sort=e.target.value;S.lim=48;drawS()});
+  if($("#fsrc"))bind("#fsrc",e=>{S.src=e.target.value;S.lim=48;drawS()});
+  document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x===b));syncSlider();S.lim=48;drawS()});
+  $("#rlo").oninput=e=>{const r=S.r[S.mode];let v=+e.target.value;if(v>r[1])v=r[1];e.target.value=v;r[0]=v;paint();S.lim=48;drawS()};
+  $("#rhi").oninput=e=>{const r=S.r[S.mode];let v=+e.target.value;if(v<r[0])v=r[0];e.target.value=v;r[1]=v;paint();S.lim=48;drawS()};
+  syncSlider();drawS()
+}
+function drawS(){
+  const b=S.b&&BL.find(x=>x.id===S.b);
+  $("#bnote").innerHTML=b?`<div class="note"><b>${esc(b.n)}:</b> ${esc(b.note)}</div>`:"";
+  const l=[];entries.forEach(e=>{
+    if((S.b&&e.b!==S.b)||(S.br&&e.c.brand!==S.br)||(S.lv&&!e.s.lvls.has(S.lv))||(S.src&&(S.src==="real")!==e.c.real))return;
+    const tes=S.xb?e.s.xb[S.xb]:null,cds=S.vb?e.s.cb[S.vb]:null;if((S.xb&&!tes)||(S.vb&&!cds))return;const k=e.s.L.reduce((a,x)=>a+((!tes||tes.has(x.te))&&(!cds||cds.has(x.d))&&inBand(x.m)?x.n:0),0);if(k)l.push({e,k})});
+  const by={hp:(a,c)=>c.e.s.ps[1]-a.e.s.ps[1],kmh:(a,c)=>c.e.s.kmh[1]-a.e.s.kmh[1],pa:(a,c)=>a.e.s.lo-c.e.s.lo,syn:(a,c)=>c.e.s.syn-a.e.s.syn||c.e.s.ps[1]-a.e.s.ps[1],eff:(a,c)=>c.e.s.ps[1]/((c.e.s.lo+c.e.s.hi)/2)-a.e.s.ps[1]/((a.e.s.lo+a.e.s.hi)/2)};
+  l.sort(by[S.sort]);
+  $("#sn").textContent=nf(l.length)+" Zylinder passen zum Band · "+nf(entries.length)+" Zylinder gesamt";
+  $("#sg").innerHTML=l.length?l.slice(0,S.lim).map(({e,k},i)=>{const s=e.s;return`<button class="card" data-i="${i}"><span class="meta">${esc(bn(e.b))} · ${TL[e.c.tier]}${e.c.real?" · Scooter Attack":""}</span><span class="title">${esc(e.c.name)}</span><span class="meta">${e.cc} ccm</span><span class="row"><span class="big">${s.ps[0]}–${s.ps[1]} PS</span><span class="meta">${s.kmh[0]}–${s.kmh[1]} km/h</span></span><span class="meter" aria-hidden="true"><i style="width:${s.syn}%"></i></span><span class="meta">beste Synergie ${s.syn} / 100</span><span class="row"><span class="meta">Setups komplett</span><b>${fe([s.lo,s.hi])}</b></span><span class="meta">${nf(s.n)} Setups, davon ${nf(k)} im Band</span></button>`}).join("")+(l.length>S.lim?moreBtn("s",l.length-S.lim):""):'<div class="empty">Kein Zylinder erreicht dieses Band. Weite den Bereich oder wähle einen anderen Block. Für Minarelli vertikal LC sind keine Zylinder hinterlegt.</div>';
+  $("#sg").onclick=ev=>{const c=ev.target.closest("[data-i]");if(c)cylDetail(l[+c.dataset.i].e)};
+  const mb=$("[data-more]",$("#sg"));if(mb&&io)io.observe(mb)
+}
+
+/* ---------- Teile-Katalog ---------- */
+const Z={q:"",cat:"",b:"",br:"",cc:"",t:"",lim:48};
+function viewTeile(){
+  const brands=[...new Set(items.map(c=>c.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"de")),cats=CATS.filter(c=>items.some(i=>i.cat===c));
+  $("#v-teile").innerHTML=`<h1>Teile-Katalog</h1><p class="lead">Zylinder, Auspuffanlagen und Vergaser aus deinen Listen${realCount?" und importierte Scooter-Attack-Artikel (Zylinder, Auspuff, Vergaser und mehr)":""}. Modellteile haben keine Artikelnummer.${realCount?"":" Importiere catalog.json oben, um Auspuffe und Vergaser mit echten Artikeln zu sehen."}</p>
+<input id="zq" type="search" placeholder="z. B. Stage6 R/T oder Polini 70" aria-label="Suche" value="${esc(Z.q)}">
+<div class="filters"><label>Kategorie<select id="zc">${opts(cats,Z.cat,"Alle")}</select></label><label>Motorblock<select id="zb">${opts(BL.map(b=>[b.id,b.n]),Z.b,"Alle Blöcke")}</select></label><label>Hersteller<select id="zbr">${opts(brands,Z.br,"Alle")}</select></label><label>Hubraum<select id="zcc">${opts([["50","50 ccm"],["70","70 ccm"],["80","80 ccm"],["95","95 ccm"],["0","unbekannt"]],Z.cc,"Alle")}</select></label><label>Klasse<select id="zt">${opts(Object.keys(TL).map(k=>[k,TL[k]]),Z.t,"Alle")}</select></label></div>
+<div class="meta" id="zn"></div><div class="grid" id="zg"></div>
+<p class="meta">Weitere Namen aus alten Katalogen zum Abgleich (nicht für jeden Block nachweisbar, daher nicht aufgenommen): Eurocilindro, Gilardoni, Parmakit, Simonini, Fabrizi, Fantic/OEM-Sonderanbieter, Ottopuntouno, MVT.</p>`;
+  $("#zq").oninput=e=>{Z.q=e.target.value;Z.lim=48;drawZ()};
+  [["#zc","cat"],["#zb","b"],["#zbr","br"],["#zcc","cc"],["#zt","t"]].forEach(([q,k])=>bind(q,e=>{Z[k]=e.target.value;Z.lim=48;drawZ()}));
+  drawZ()
+}
+function drawZ(){
+  const q=Z.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const l=items.filter(c=>(!Z.cat||c.cat===Z.cat)&&(!Z.b||c.blocks.includes(Z.b))&&(!Z.br||c.brand===Z.br)&&(!Z.t||c.tier===Z.t)&&(Z.cc===""||(Z.cc==="0"?!ccOf(c):ccOf(c)===+Z.cc))&&q.every(t=>(c.name+" "+(c.sku||"")).toLowerCase().includes(t)));
+  $("#zn").textContent=nf(l.length)+" Teile";
+  $("#zg").innerHTML=l.length?l.slice(0,Z.lim).map((c,i)=>`<button class="card" data-i="${i}"><span class="meta">${esc(bl(c))}</span><span class="title">${esc(c.name)}</span><span class="row"><span>${esc(c.cat)}${ccOf(c)?" · "+ccOf(c)+" ccm":""}${c.d?" · Ø "+nf(c.d)+" mm":""}</span><span class="meta">${c.real?(c.price!=null?fe([c.price,c.price]):"Preis fehlt"):"Modell"}</span></span><span class="meta">${cnt.get(c.id)?"in "+nf(cnt.get(c.id))+" Setups":"in keinem Setup"}</span></button>`).join("")+(l.length>Z.lim?moreBtn("z",l.length-Z.lim):""):'<div class="empty">Keine Treffer.</div>';
+  $("#zg").onclick=e=>{const b=e.target.closest("[data-i]");if(b)itemDlg(l[+b.dataset.i])};
+  const mb=$("[data-more]",$("#zg"));if(mb&&io)io.observe(mb)
+}
+
+/* ---------- Tuning-Hilfe ---------- */
+function viewTuning(){
+  const so=(id,v,a,f)=>`<select id="${id}">${a.map(t=>`<option value="${t}"${t===v?" selected":""}>${f[t]}</option>`).join("")}</select>`;
+  const EL={street:"Alltag/Serie",sport:"Sport",sportp:"Sport+",race:"Racing"};
+  $("#v-tuning").innerHTML=`<h1>Tuning-Hilfe</h1><p class="lead">Prüfe, ob Vergaser, Auspuff und Unterbau zum Zylinder passen, und hol dir Startwerte für die Abstimmung.</p><div class="two"><div class="card"><h2 style="margin:0">Passt das zusammen?</h2><div class="filters" style="grid-template-columns:1fr 1fr"><label>Hubraum (ccm)<input id="t1" type="number" value="70" min="40" max="250"></label><label>Vergaser Ø (mm)<input id="t2" type="number" value="19" min="12" max="40" step="0.5"></label><label>Zylinder<span>${so("t3","sport",Object.keys(TL),TL)}</span></label><label>Auspuff<span>${so("t4","sport",TE,EL)}</span></label><label>Unterbau<select id="t5"><option value="0">Basis (Serie)</option><option value="1">+ Kurbelwelle</option><option value="2" selected>Komplett</option></select></label></div><div class="out" id="to"></div><ul id="tl"></ul></div>
+<div class="card"><h2 style="margin:0">Kerzenbild lesen</h2><p class="meta" style="margin:0">Nach einer Vollgasfahrt, Motor sofort aus.</p><div class="scroll"><table><tr><th>Farbe</th><th>Bedeutung</th><th>Maßnahme</th></tr><tr><td>Weiß, hell</td><td>Zu mager</td><td>Größere Hauptdüse, sofort handeln (Klemmgefahr)</td></tr><tr><td>Rehbraun</td><td>Passt</td><td>Nichts ändern</td></tr><tr><td>Schwarz, ölig</td><td>Zu fett</td><td>Kleinere Hauptdüse, Ölmenge prüfen</td></tr></table></div><h2>Vor dem Abstimmen</h2><ul><li>Neue Kerze mit passendem Wärmewert.</li><li>Dichtheit prüfen: Kurbelwellendichtringe, Ansaugstutzen, Zylinderfuß.</li><li>Einfahren nach Herstellerangabe, erst fett, dann abmagern.</li><li>Pro Fahrt nur eine Sache ändern.</li></ul></div></div>
+<p class="meta">Modellannahmen: Leistung pro ccm je Klasse, grob an zwei Herstellerangaben geeicht (Malossi bzw. Händler nennen für Sport 70 etwa 8–10 PS, für MHR Replica 70 6,6 kW (≈ 9 PS) und für MHR Racing 70 bis ca. 20–21 PS), dazwischen interpoliert. Idealer Vergaserdurchlass je Hubraum, Hauptdüse etwa 4,2 × Vergaser-Ø. Das ersetzt keinen Prüfstand.</p>`;
+  const go=()=>{const cc=+$("#t1").value,d=+$("#t2").value;if(!cc||!d)return;const m=model(cc,$("#t3").value,$("#t4").value,d,+$("#t5").value);
+    $("#to").innerHTML=`<div>Leistung<b>${m.hp.min}–${m.hp.max} PS</b></div><div>Top-Speed<b>${m.kmh.min}–${m.kmh.max} km/h</b></div><div>Idealer Vergaser<b>≈ Ø ${rd(m.ideal,0)} mm</b></div><div>Hauptdüse (Start)<b>${m.jet[0]}–${m.jet[1]}</b></div><div>Synergie<b>${m.syn} / 100</b></div><div>Vario<b style="font-size:15px">${vario(cc)}</b></div>`;
+    $("#tl").innerHTML=li(m.bn.concat(m.needs.map(x=>x+" empfohlen."),m.nt))||"<li>Keine Auffälligkeiten im Modell.</li>"};
+  ["#t1","#t2","#t3","#t4","#t5"].forEach(s=>{$(s).addEventListener("input",go);$(s).addEventListener("change",go)});go()
+}
+
+/* ---------- Router und Import ---------- */
+const VIEWS={setups:viewSetups,teile:viewTeile,tuning:viewTuning};
+const TTL={setups:"Setup-Finder",teile:"Teile-Katalog",tuning:"Tuning-Hilfe"};
+function route(){
+  let h=(location.hash||"#setups").slice(1);if(!VIEWS[h])h="setups";
+  Object.keys(VIEWS).forEach(k=>$("#v-"+k).hidden=k!==h);
+  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  VIEWS[h]();document.title="Parts 4 U – "+TTL[h]
+}
+window.addEventListener("hashchange",route);
+function applyReal(list){items=modelItems.concat(realItems(list));realCount=items.length-modelItems.length;build();status();route()}
+$("#file").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{const j=JSON.parse(t);if(!Array.isArray(j))throw new Error("Erwartet wird eine JSON-Liste von Teilen.");$("#status").textContent="Berechne Setups …";setTimeout(()=>{applyReal(j);kvSet("catalog",j)},30)}).catch(err=>{alert("Import fehlgeschlagen: "+err.message);status()});
+  e.target.value=""
+};
+build();status();route();
+kvGet("catalog").then(j=>{if(Array.isArray(j)&&j.length)applyReal(j)});
+</script>
+</body>
+</html>
